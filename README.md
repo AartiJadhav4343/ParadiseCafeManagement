@@ -35,3 +35,53 @@ A full-stack cafe management system built with Spring Boot, MySQL, and Vanilla J
 - LocalStorage for session management
 
 ### Project Structure
+paradise-cafe/
+├── src/main/java/com/cafe/paradisecafe/
+│   ├── controller/     # AuthController, MenuController
+│   ├── entity/         # User, MenuItem
+│   ├── repository/     # UserRepository, MenuRepository
+│   ├── config/         # CorsConfig, SecurityConfig
+│   └── dto/            # LoginRequest
+├── src/main/resources/
+│   └── application.properties
+└── frontend/
+    ├── login.html
+    ├── customer/
+    └── admin/
+
+
+### API Endpoints
+| Method | Endpoint | Description | Auth |
+| --- | --- | --- | --- |
+| POST | `/api/auth/register` | Register new user | No |
+| POST | `/api/auth/login` | Login user | No |
+| GET | `/api/menu` | Get all menu items | Yes |
+| POST | `/api/menu` | Add menu item | Admin |
+
+### Getting Started
+
+**1. Clone the repo**
+```bash
+git clone https://github.com/yourusername/paradise-cafe.git
+cd paradise-cafe
+
+
+2. Setup MySQL Database
+CREATE DATABASE paradise_cafe;
+USE paradise_cafe;
+
+CREATE TABLE users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(20) DEFAULT 'CUSTOMER'
+);
+
+3. Configure application.properties
+spring.datasource.url=jdbc:mysql://localhost:3306/paradise_cafe
+spring.datasource.username=root
+spring.datasource.password=${DB_PASSWORD:your_password}
+spring.jpa.hibernate.ddl-auto=update
+
+
